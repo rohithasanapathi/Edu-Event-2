@@ -1,0 +1,131 @@
+<h2>Create Event</h2>
+<form method="post">
+<input name="name">
+<input type="date" name="date">
+<input name="venue">
+<button>Create</button>
+</form<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Event</title>
+
+    <style>
+        @keyframes fadeIn {
+            from {opacity:0; transform:translateY(20px);}
+            to {opacity:1; transform:translateY(0);}
+        }
+
+        @keyframes gradientBG {
+            0% {background-position: 0% 50%;}
+            50% {background-position: 100% 50%;}
+            100% {background-position: 0% 50%;}
+        }
+
+        input {
+            width:90%;
+            padding:12px;
+            margin:10px 0;
+            border-radius:6px;
+            border:1px solid #ccc;
+            outline:none;
+        }
+
+        input:focus {
+            border-color:#2a5298;
+            box-shadow:0 0 5px rgba(42,82,152,0.5);
+        }
+
+        button {
+            width:100%;
+            padding:12px;
+            background:#2a5298;
+            color:white;
+            border:none;
+            border-radius:6px;
+            font-size:16px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        button:hover {
+            background:#1e3c72;
+        }
+    </style>
+</head>
+
+<body style="
+    margin:0;
+    font-family:Arial, sans-serif;
+    background: linear-gradient(135deg, #1e3c72, #2a5298, #6dd5ed);
+    background-size: 400% 400%;
+    animation: gradientBG 8s ease infinite;
+">
+
+    <!-- College Name -->
+    <h1 style="
+        text-align:center;
+        color:white;
+        margin-top:30px;
+        letter-spacing:2px;
+    ">
+        ANITS COLLEGE OF ENGINEERING
+    </h1>
+
+    <!-- Card -->
+    <div style="
+        width:350px;
+        margin:40px auto;
+        padding:25px;
+        background:white;
+        border-radius:12px;
+        box-shadow:0 8px 20px rgba(0,0,0,0.3);
+        text-align:center;
+        animation: fadeIn 1s ease-in-out;
+    ">
+
+        <h2>Create Event</h2>
+
+        <form method="post" onsubmit="return validateEvent()">
+
+            <input id="name" name="name" placeholder="Event Name">
+
+            <input id="date" type="date" name="date">
+
+            <input id="venue" name="venue" placeholder="Venue">
+
+            <button>Create Event</button>
+        </form>
+
+        <p id="error" style="color:red; margin-top:10px;"></p>
+
+        <!-- Back Button -->
+        <a href="/dashboard">
+            <button style="
+                margin-top:10px;
+                background:black;
+            ">
+                ⬅ Back
+            </button>
+        </a>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        function validateEvent() {
+            let name = document.getElementById("name").value;
+            let date = document.getElementById("date").value;
+            let venue = document.getElementById("venue").value;
+            let error = document.getElementById("error");
+
+            if (name === "" || date === "" || venue === "") {
+                error.innerText = "All fields are required!";
+                return false;
+            }
+
+            return true;
+        }
+    </script>
+
+</body>
+</html>

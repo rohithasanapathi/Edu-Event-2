@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance</title>
+
+    <style>
+        body {
+            margin:0;
+            font-family:Arial;
+            background: linear-gradient(135deg, #1e3c72, #2a5298, #6dd5ed);
+            color:white;
+        }
+
+        table {
+            width:90%;
+            margin:30px auto;
+            border-collapse: collapse;
+            background:white;
+            color:black;
+        }
+
+        th, td {
+            padding:12px;
+            text-align:center;
+            border:1px solid #ddd;
+        }
+
+        th {
+            background:#2a5298;
+            color:white;
+        }
+
+        .present {
+            color:green;
+            font-weight:bold;
+        }
+
+        .absent {
+            color:red;
+            font-weight:bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1 style="text-align:center; margin-top:20px;">
+    ANITS COLLEGE OF ENGINEERING
+</h1>
+
+<h2 style="text-align:center;">Student-wise Attendance Report</h2>
+
+<table>
+<tr>
+    <th>Student Name</th>
+    <th>No. of Registrations</th>
+    <th>Event Name</th>
+    <th>Status</th>
+    <th>Total Present</th>
+    <th>Total Absent</th>
+</tr>
+
+{% for student, s in students.items() %}
+
+    {% set total = s.events|length %}
+
+    {% for e in s.events %}
+    <tr>
+
+        {% if loop.first %}
+            <!-- Student Name -->
+            <td rowspan="{{total}}">{{student}}</td>
+
+            <!-- No of Registrations -->
+            <td rowspan="{{total}}">{{total}}</td>
+        {% endif %}
+
+        <!-- Event -->
+        <td>{{e[0]}}</td>
+
+        <!-- Status -->
+        <td>
+            {% if e[1] == 'present' %}
+                <span class="present">Present ✅</span>
+            {% else %}
+                <span class="absent">Absent ❌</span>
+            {% endif %}
+        </td>
+
+        {% if loop.first %}
+            <!-- Total Present -->
+            <td rowspan="{{total}}" class="present">
+                {{s.present}}
+            </td>
+
+            <!-- Total Absent -->
+            <td rowspan="{{total}}" class="absent">
+                {{s.absent}}
+            </td>
+        {% endif %}
+
+    </tr>
+    {% endfor %}
+
+{% endfor %}
+
+</table>
+
+<div style="text-align:center;">
+    <a href="/dashboard">
+        <button style="
+            padding:10px 20px;
+            background:#2a5298;
+            color:white;
+            border:none;
+            border-radius:6px;
+            cursor:pointer;
+        ">
+            ⬅ Back
+        </button>
+    </a>
+</div>
+
+</body>
+</html>

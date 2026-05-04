@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+
+    <style>
+        /* Animations */
+        @keyframes fadeIn {
+            from {opacity:0; transform:translateY(20px);}
+            to {opacity:1; transform:translateY(0);}
+        }
+
+        @keyframes gradientBG {
+            0% {background-position: 0% 50%;}
+            50% {background-position: 100% 50%;}
+            100% {background-position: 0% 50%;}
+        }
+    </style>
+</head>
+
+<body style="
+    margin:0;
+    font-family:Arial, sans-serif;
+    background: linear-gradient(135deg, #1e3c72, #2a5298, #6dd5ed);
+    background-size: 400% 400%;
+    animation: gradientBG 8s ease infinite;
+">
+
+    <!-- College Name -->
+    <h1 style="
+        text-align:center;
+        color:white;
+        margin-top:30px;
+        letter-spacing:2px;
+    ">
+        ANITS COLLEGE OF ENGINEERING
+    </h1>
+
+    <!-- Dashboard Card -->
+    <div style="
+        width:350px;
+        margin:40px auto;
+        padding:25px;
+        background:white;
+        border-radius:12px;
+        box-shadow:0 8px 20px rgba(0,0,0,0.3);
+        text-align:center;
+        animation: fadeIn 1s ease-in-out;
+    ">
+
+        <h2>Welcome {{user}}</h2>
+        <p style="color:gray;">Role: {{role}}</p>
+
+        <!-- Common -->
+        <a href="/events" style="display:block; margin:10px 0;">
+            <button style="width:100%; padding:10px; background:#2a5298; color:white; border:none; border-radius:6px;">View Events</button>
+        </a>
+
+        <!-- Student -->
+        {% if role == 'student' %}
+        <a href="/my_registrations">
+            <button style="width:100%; padding:10px; margin:10px 0; background:#17a2b8; color:white; border:none; border-radius:6px;">
+                My Registrations
+            </button>
+        </a>
+
+        <a href="/approved_events">
+            <button style="width:100%; padding:10px; margin:10px 0; background:#28a745; color:white; border:none; border-radius:6px;">
+                Approved / Rejected Events
+            </button>
+        </a>
+        {% endif %}
+
+        <!-- Coordinator -->
+        {% if role == 'coordinator' %}
+        <a href="/create_event">
+            <button style="width:100%; padding:10px; margin:10px 0; background:#ffc107; border:none; border-radius:6px;">
+                Create Event
+            </button>
+        </a>
+
+        <a href="/approve_requests">
+            <button style="width:100%; padding:10px; margin:10px 0; background:#fd7e14; color:white; border:none; border-radius:6px;">
+                Approve Requests
+            </button>
+        </a>
+
+        <a href="/attendance_dashboard">
+            <button style="width:100%; padding:10px; margin:10px 0; background:#6f42c1; color:white; border:none; border-radius:6px;">
+                Mark Attendance
+            </button>
+        </a>
+        {% endif %}
+
+        <!-- Admin -->
+        {% if role == 'admin' %}
+        <a href="/attendance">
+            <button style="width:100%; padding:10px; margin:10px 0; background:#dc3545; color:white; border:none; border-radius:6px;">
+                View Attendance
+            </button>
+        </a>
+        {% endif %}
+
+        <!-- Logout -->
+        <a href="/logout">
+            <button style="
+                width:100%;
+                padding:10px;
+                margin-top:15px;
+                background:black;
+                color:white;
+                border:none;
+                border-radius:6px;
+            ">
+                Logout
+            </button>
+        </a>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Signup Page</title>
+
+    <style>
+        /* Fade-in animation */
+        @keyframes fadeIn {
+            from {opacity:0; transform:translateY(20px);}
+            to {opacity:1; transform:translateY(0);}
+        }
+
+        /* Animated gradient (same as login page) */
+        @keyframes gradientBG {
+            0% {background-position: 0% 50%;}
+            50% {background-position: 100% 50%;}
+            100% {background-position: 0% 50%;}
+        }
+    </style>
+</head>
+
+<body style="
+    margin:0; 
+    font-family: Arial, sans-serif; 
+    background: linear-gradient(135deg, #1e3c72, #2a5298, #6dd5ed);
+    background-size: 400% 400%;
+    animation: gradientBG 8s ease infinite;
+">
+
+    <!-- College Name -->
+    <h1 style="
+        text-align:center; 
+        color:white; 
+        font-weight:bold; 
+        margin-top:40px;
+        letter-spacing:2px;
+    ">
+        ANITS COLLEGE OF ENGINEERING
+    </h1>
+
+    <!-- Signup Card -->
+    <div style="
+        width:320px;
+        margin:50px auto;
+        padding:25px;
+        background:white;
+        border-radius:12px;
+        box-shadow:0 8px 20px rgba(0,0,0,0.3);
+        text-align:center;
+        animation: fadeIn 1s ease-in-out;
+    ">
+        <h2 style="margin-bottom:20px;">Create Account</h2>
+
+        <form method="post" onsubmit="return validateForm()">
+            
+            <input id="username" name="username" placeholder="Enter Username"
+                   style="width:90%; padding:12px; margin:10px 0; border-radius:6px; border:1px solid #ccc; outline:none;"><br>
+
+            <input id="password" name="password" type="password" placeholder="Enter Password"
+                   style="width:90%; padding:12px; margin:10px 0; border-radius:6px; border:1px solid #ccc; outline:none;"><br>
+
+            <!-- Show Password Toggle -->
+            <div style="text-align:left; margin-left:5%;">
+                <input type="checkbox" onclick="togglePassword()"> Show Password
+            </div>
+
+            <button style="
+                width:100%;
+                padding:12px;
+                background:#2a5298;
+                color:white;
+                border:none;
+                border-radius:6px;
+                font-size:16px;
+                cursor:pointer;
+                transition:0.3s;
+                margin-top:10px;
+            "
+            onmouseover="this.style.background='#1e3c72'"
+            onmouseout="this.style.background='#2a5298'">
+                Register
+            </button>
+        </form>
+
+        <p id="error" style="color:red; margin-top:10px;"></p>
+
+        <p style="margin-top:15px;">
+            Already have an account? 
+            <a href="/login" style="color:#2a5298; font-weight:bold; text-decoration:none;">Login</a>
+        </p>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        function validateForm() {
+            let username = document.getElementById("username").value;
+            let password = document.getElementById("password").value;
+            let error = document.getElementById("error");
+
+            if (username === "" || password === "") {
+                error.innerText = "All fields are required!";
+                return false;
+            }
+
+            if (password.length < 6) {
+                error.innerText = "Password must be at least 6 characters!";
+                return false;
+            }
+
+            return true;
+        }
+
+        function togglePassword() {
+            let pass = document.getElementById("password");
+            pass.type = (pass.type === "password") ? "text" : "password";
+        }
+    </script>
+
+</body>
+</html>

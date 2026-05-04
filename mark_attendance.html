@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mark Attendance</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg, #1e3c72, #2a5298, #6dd5ed);
+            color: white;
+            text-align: center;
+        }
+
+        table {
+            margin: 30px auto;
+            border-collapse: collapse;
+            width: 60%;
+            background: white;
+            color: black;
+        }
+
+        th, td {
+            padding: 12px;
+        }
+
+        th {
+            background: #2a5298;
+            color: white;
+        }
+
+        button {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+        }
+
+        .present {
+            background: green;
+        }
+
+        .absent {
+            background: red;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>ANITS COLLEGE OF ENGINEERING</h1>
+<h2>Mark Attendance</h2>
+
+<table>
+<tr>
+    <th>Student</th>
+    <th>Event</th>
+    <th>Action</th>
+</tr>
+
+{% for r in data %}
+<tr>
+    <td>{{r[1]}}</td>
+    <td>{{r[2]}}</td>
+    <td>
+        <a href="/mark/{{r[0]}}/present">
+            <button class="present">Present</button>
+        </a>
+
+        <a href="/mark/{{r[0]}}/absent">
+            <button class="absent">Absent</button>
+        </a>
+    </td>
+</tr>
+{% endfor %}
+
+</table>
+
+<a href="/dashboard">
+    <button style="background:black;">⬅ Back</button>
+</a>
+
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mark Attendance</title>
+
+    <style>
+        @keyframes fadeIn {
+            from {opacity:0; transform:translateY(20px);}
+            to {opacity:1; transform:translateY(0);}
+        }
+
+        @keyframes gradientBG {
+            0% {background-position: 0% 50%;}
+            50% {background-position: 100% 50%;}
+            100% {background-position: 0% 50%;}
+        }
+
+        table {
+            width:100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding:12px;
+            text-align:center;
+        }
+
+        tr:nth-child(even) {
+            background:#f2f2f2;
+        }
+
+        tr:hover {
+            background:#ddd;
+        }
+
+        button {
+            padding:6px 12px;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+            color:white;
+        }
+
+        .present-btn {
+            background:#28a745;
+        }
+
+        .present-btn:hover {
+            background:#218838;
+        }
+
+        .absent-btn {
+            background:#dc3545;
+        }
+
+        .absent-btn:hover {
+            background:#c82333;
+        }
+    </style>
+</head>
+
+<body style="
+    margin:0;
+    font-family:Arial, sans-serif;
+    background: linear-gradient(135deg, #1e3c72, #2a5298, #6dd5ed);
+    background-size: 400% 400%;
+    animation: gradientBG 8s ease infinite;
+">
+
+    <!-- College Name -->
+    <h1 style="
+        text-align:center;
+        color:white;
+        margin-top:30px;
+        letter-spacing:2px;
+    ">
+        ANITS COLLEGE OF ENGINEERING
+    </h1>
+
+    <!-- Card -->
+    <div style="
+        width:700px;
+        margin:40px auto;
+        padding:25px;
+        background:white;
+        border-radius:12px;
+        box-shadow:0 8px 20px rgba(0,0,0,0.3);
+        animation: fadeIn 1s ease-in-out;
+    ">
+
+        <h2 style="text-align:center;">Mark Attendance</h2>
+
+        <table>
+            <tr style="background:#2a5298; color:white;">
+                <th>Student</th>
+                <th>Event</th>
+                <th>Action</th>
+            </tr>
+
+            {% for r in data %}
+            <tr>
+                <td>{{r[1]}}</td>
+                <td>{{r[2]}}</td>
+                <td>
+                    <a href="/mark/{{r[0]}}/present">
+                        <button class="present-btn">Present ✅</button>
+                    </a>
+
+                    <a href="/mark/{{r[0]}}/absent">
+                        <button class="absent-btn">Absent ❌</button>
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <!-- Back Button -->
+        <a href="/dashboard">
+            <button style="
+                width:100%;
+                padding:10px;
+                margin-top:15px;
+                background:#2a5298;
+                color:white;
+                border:none;
+                border-radius:6px;
+            ">
+                ⬅ Back to Dashboard
+            </button>
+        </a>
+
+    </div>
+
+</body>
+</html>
